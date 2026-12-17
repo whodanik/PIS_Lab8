@@ -1,0 +1,1878 @@
+{
+  "configuration": {},
+  "description": "Перевірка та супровід публікації наукових результатів",
+  "documentation": {},
+  "id": 0,
+  "model": {
+    "deploymentNodes": [
+      {
+        "children": [
+          {
+            "containerInstances": [
+              {
+                "containerId": "12",
+                "deploymentGroups": [
+                  "Default"
+                ],
+                "environment": "Production",
+                "id": "77",
+                "instanceId": 1,
+                "properties": {
+                  "structurizr.dsl.identifier": "7e6feb47-5c14-4929-a6a7-639242393694"
+                },
+                "relationships": [
+                  {
+                    "description": "Передає дані й файли",
+                    "destinationId": "80",
+                    "id": "82",
+                    "linkedRelationshipId": "42",
+                    "sourceId": "77",
+                    "technology": "HTTPS"
+                  }
+                ],
+                "tags": "Container Instance"
+              }
+            ],
+            "description": "Виконує форми",
+            "environment": "Production",
+            "id": "76",
+            "instances": "1",
+            "name": "Браузер",
+            "properties": {
+              "structurizr.dsl.identifier": "2c32e60c-75b3-45f5-aefd-b34eac23ef1e"
+            },
+            "tags": "Element,Deployment Node",
+            "technology": "Chrome, Firefox, Safari"
+          }
+        ],
+        "description": "Робоче місце",
+        "environment": "Production",
+        "id": "75",
+        "instances": "1",
+        "name": "Пристрій користувача",
+        "properties": {
+          "structurizr.dsl.identifier": "1f7c265a-237b-494b-83b4-e2c60526aa42"
+        },
+        "tags": "Element,Deployment Node",
+        "technology": "ПК або смартфон"
+      },
+      {
+        "children": [
+          {
+            "containerInstances": [
+              {
+                "containerId": "15",
+                "deploymentGroups": [
+                  "Default"
+                ],
+                "environment": "Production",
+                "id": "80",
+                "instanceId": 1,
+                "properties": {
+                  "structurizr.dsl.identifier": "99dcc268-dc30-466b-89d0-62c2f3057de4"
+                },
+                "relationships": [
+                  {
+                    "description": "Повертає результат",
+                    "destinationId": "77",
+                    "id": "81",
+                    "linkedRelationshipId": "43",
+                    "sourceId": "80",
+                    "technology": "JSON/HTTPS"
+                  },
+                  {
+                    "description": "Читає та записує дані",
+                    "destinationId": "85",
+                    "id": "86",
+                    "linkedRelationshipId": "44",
+                    "sourceId": "80",
+                    "technology": "SQL/TCP"
+                  },
+                  {
+                    "description": "Читає й пише файли",
+                    "destinationId": "88",
+                    "id": "89",
+                    "linkedRelationshipId": "45",
+                    "sourceId": "80",
+                    "technology": "NFSv4/TCP"
+                  }
+                ],
+                "tags": "Container Instance"
+              }
+            ],
+            "description": "Обробляє запити",
+            "environment": "Production",
+            "id": "79",
+            "instances": "1",
+            "name": "Сервер застосунку",
+            "properties": {
+              "structurizr.dsl.identifier": "df1edb39-f529-480f-87f4-5645985cea76"
+            },
+            "tags": "Element,Deployment Node",
+            "technology": "Linux, Uvicorn"
+          },
+          {
+            "children": [
+              {
+                "containerInstances": [
+                  {
+                    "containerId": "13",
+                    "deploymentGroups": [
+                      "Default"
+                    ],
+                    "environment": "Production",
+                    "id": "85",
+                    "instanceId": 1,
+                    "properties": {
+                      "structurizr.dsl.identifier": "e23fe25a-f225-4803-ace8-c90d63dded50"
+                    },
+                    "tags": "Container Instance"
+                  }
+                ],
+                "description": "Виконує транзакції",
+                "environment": "Production",
+                "id": "84",
+                "instances": "1",
+                "name": "СКБД",
+                "properties": {
+                  "structurizr.dsl.identifier": "d1f66af0-bd4e-4cb2-9910-7c5f7a6f6d45"
+                },
+                "tags": "Element,Deployment Node",
+                "technology": "MariaDB, InnoDB"
+              },
+              {
+                "containerInstances": [
+                  {
+                    "containerId": "14",
+                    "deploymentGroups": [
+                      "Default"
+                    ],
+                    "environment": "Production",
+                    "id": "88",
+                    "instanceId": 1,
+                    "properties": {
+                      "structurizr.dsl.identifier": "aab3ac4b-fcd4-4365-b86b-d93c53ecd156"
+                    },
+                    "tags": "Container Instance"
+                  }
+                ],
+                "description": "Надає каталог",
+                "environment": "Production",
+                "id": "87",
+                "instances": "1",
+                "name": "Файлова служба",
+                "properties": {
+                  "structurizr.dsl.identifier": "f22df6d5-48f5-4fa7-9ef9-ec826abd33c9"
+                },
+                "tags": "Element,Deployment Node",
+                "technology": "NFSv4"
+              }
+            ],
+            "description": "Зберігає дані",
+            "environment": "Production",
+            "id": "83",
+            "instances": "1",
+            "name": "Сервер даних",
+            "properties": {
+              "structurizr.dsl.identifier": "5b2716ed-992b-4a04-8357-c9825dc5fa77"
+            },
+            "tags": "Element,Deployment Node",
+            "technology": "Linux"
+          }
+        ],
+        "description": "Серверна частина",
+        "environment": "Production",
+        "id": "78",
+        "instances": "1",
+        "name": "Мережа університету",
+        "properties": {
+          "structurizr.dsl.identifier": "2ee76ebe-941e-4517-8ed5-f83a63673009"
+        },
+        "tags": "Element,Deployment Node",
+        "technology": "TCP/IP"
+      }
+    ],
+    "people": [
+      {
+        "description": "Координує підготовку й подання",
+        "id": "1",
+        "name": "Автор",
+        "properties": {
+          "structurizr.dsl.identifier": "author"
+        },
+        "relationships": [
+          {
+            "description": "Готує рукопис і перевіряє готовність",
+            "destinationId": "11",
+            "id": "26",
+            "sourceId": "1",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Оцінює готовність",
+            "destinationId": "12",
+            "id": "36",
+            "sourceId": "1",
+            "tags": "Relationship",
+            "technology": "HTTPS"
+          }
+        ],
+        "tags": "Element,Person"
+      },
+      {
+        "description": "Працює з версіями та зауваженнями",
+        "id": "2",
+        "name": "Співавтор",
+        "properties": {
+          "structurizr.dsl.identifier": "co"
+        },
+        "relationships": [
+          {
+            "description": "Додає версії та погоджує їх",
+            "destinationId": "11",
+            "id": "27",
+            "sourceId": "2",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Додає версію",
+            "destinationId": "12",
+            "id": "37",
+            "sourceId": "2",
+            "tags": "Relationship",
+            "technology": "HTTPS"
+          }
+        ],
+        "tags": "Element,Person"
+      },
+      {
+        "description": "Погоджує матеріали за участі в роботі",
+        "id": "3",
+        "name": "Науковий керівник",
+        "properties": {
+          "structurizr.dsl.identifier": "lead"
+        },
+        "relationships": [
+          {
+            "description": "Погоджує видання й рукопис",
+            "destinationId": "11",
+            "id": "28",
+            "sourceId": "3",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Погоджує матеріали",
+            "destinationId": "12",
+            "id": "38",
+            "sourceId": "3",
+            "tags": "Relationship",
+            "technology": "HTTPS"
+          }
+        ],
+        "tags": "Element,Person"
+      },
+      {
+        "description": "Перевіряє відомості про видання",
+        "id": "4",
+        "name": "Бібліотекар-консультант",
+        "properties": {
+          "structurizr.dsl.identifier": "lib"
+        },
+        "relationships": [
+          {
+            "description": "Реєструє результат перевірки",
+            "destinationId": "11",
+            "id": "29",
+            "sourceId": "4",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Фіксує перевірку",
+            "destinationId": "12",
+            "id": "39",
+            "sourceId": "4",
+            "tags": "Relationship",
+            "technology": "HTTPS"
+          }
+        ],
+        "tags": "Element,Person"
+      },
+      {
+        "description": "Розглядає бюджет публікації",
+        "id": "5",
+        "name": "Відповідальний за фінансування",
+        "properties": {
+          "structurizr.dsl.identifier": "fin"
+        },
+        "relationships": [
+          {
+            "description": "Погоджує версію бюджету",
+            "destinationId": "11",
+            "id": "30",
+            "sourceId": "5",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Погоджує бюджет",
+            "destinationId": "12",
+            "id": "40",
+            "sourceId": "5",
+            "tags": "Relationship",
+            "technology": "HTTPS"
+          }
+        ],
+        "tags": "Element,Person"
+      }
+    ],
+    "softwareSystems": [
+      {
+        "description": "Надає профіль дослідника",
+        "documentation": {},
+        "id": "6",
+        "name": "ORCID",
+        "properties": {
+          "structurizr.dsl.identifier": "orcid"
+        },
+        "tags": "Element,Software System,External"
+      },
+      {
+        "description": "Надає метадані видання",
+        "documentation": {},
+        "id": "7",
+        "name": "Crossref",
+        "properties": {
+          "structurizr.dsl.identifier": "cross"
+        },
+        "tags": "Element,Software System,External"
+      },
+      {
+        "description": "Веде каталог відкритих журналів",
+        "documentation": {},
+        "id": "8",
+        "name": "DOAJ",
+        "properties": {
+          "structurizr.dsl.identifier": "doaj"
+        },
+        "tags": "Element,Software System,External"
+      },
+      {
+        "description": "Надає вибрані листи",
+        "documentation": {},
+        "id": "9",
+        "name": "Поштовий сервіс",
+        "properties": {
+          "structurizr.dsl.identifier": "mail"
+        },
+        "tags": "Element,Software System,External"
+      },
+      {
+        "description": "Приймає матеріали",
+        "documentation": {},
+        "id": "10",
+        "name": "Університетський репозиторій",
+        "properties": {
+          "structurizr.dsl.identifier": "uni"
+        },
+        "tags": "Element,Software System,External"
+      },
+      {
+        "containers": [
+          {
+            "description": "Форми п’яти ролей",
+            "documentation": {},
+            "id": "12",
+            "name": "Вебінтерфейс",
+            "properties": {
+              "structurizr.dsl.identifier": "web"
+            },
+            "relationships": [
+              {
+                "description": "Показує оцінку",
+                "destinationId": "1",
+                "id": "41",
+                "sourceId": "12",
+                "tags": "Relationship",
+                "technology": "UI"
+              },
+              {
+                "description": "Передає дані й файли",
+                "destinationId": "15",
+                "id": "42",
+                "sourceId": "12",
+                "tags": "Relationship",
+                "technology": "HTTPS"
+              },
+              {
+                "description": "Надсилає запит",
+                "destinationId": "16",
+                "id": "51",
+                "sourceId": "12",
+                "tags": "Relationship",
+                "technology": "HTTPS"
+              }
+            ],
+            "tags": "Element,Container,Browser",
+            "technology": "HTML, CSS, JS"
+          },
+          {
+            "description": "Записи й погодження",
+            "documentation": {},
+            "id": "13",
+            "name": "pubguide_lab4",
+            "properties": {
+              "structurizr.dsl.identifier": "db"
+            },
+            "tags": "Element,Container,Database",
+            "technology": "MariaDB, InnoDB"
+          },
+          {
+            "description": "Версії та вкладення",
+            "documentation": {},
+            "id": "14",
+            "name": "Файлове сховище",
+            "properties": {
+              "structurizr.dsl.identifier": "files"
+            },
+            "tags": "Element,Container,Storage",
+            "technology": "NFSv4"
+          },
+          {
+            "components": [
+              {
+                "description": "Перевіряє права",
+                "documentation": {},
+                "group": "Представлення",
+                "id": "16",
+                "name": "Доступ і маршрути",
+                "properties": {
+                  "structurizr.dsl.identifier": "gate"
+                },
+                "relationships": [
+                  {
+                    "description": "Передає версію",
+                    "destinationId": "17",
+                    "id": "52",
+                    "sourceId": "16",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Передає запит про видання",
+                    "destinationId": "18",
+                    "id": "53",
+                    "sourceId": "16",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Передає рішення",
+                    "destinationId": "19",
+                    "id": "54",
+                    "sourceId": "16",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Запитує оцінку",
+                    "destinationId": "20",
+                    "id": "55",
+                    "sourceId": "16",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Передає дані спроби",
+                    "destinationId": "21",
+                    "id": "56",
+                    "sourceId": "16",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Перевіряє участь",
+                    "destinationId": "23",
+                    "id": "57",
+                    "sourceId": "16",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "FastAPI"
+              },
+              {
+                "description": "Веде версії та бюджети",
+                "documentation": {},
+                "group": "Застосунок і домен",
+                "id": "17",
+                "name": "Рукописи",
+                "properties": {
+                  "structurizr.dsl.identifier": "work"
+                },
+                "relationships": [
+                  {
+                    "description": "Уточнює профіль",
+                    "destinationId": "22",
+                    "id": "58",
+                    "sourceId": "17",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Записує версії",
+                    "destinationId": "23",
+                    "id": "59",
+                    "sourceId": "17",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Додає файл",
+                    "destinationId": "24",
+                    "id": "60",
+                    "sourceId": "17",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python"
+              },
+              {
+                "description": "Зіставляє картки й фіксує перевірки",
+                "documentation": {},
+                "group": "Застосунок і домен",
+                "id": "18",
+                "name": "Видання",
+                "properties": {
+                  "structurizr.dsl.identifier": "journals"
+                },
+                "relationships": [
+                  {
+                    "description": "Звіряє дані",
+                    "destinationId": "22",
+                    "id": "61",
+                    "sourceId": "18",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Оновлює картку",
+                    "destinationId": "23",
+                    "id": "62",
+                    "sourceId": "18",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python"
+              },
+              {
+                "description": "Фіксує рішення учасників",
+                "documentation": {},
+                "group": "Застосунок і домен",
+                "id": "19",
+                "name": "Погодження",
+                "properties": {
+                  "structurizr.dsl.identifier": "agree"
+                },
+                "relationships": [
+                  {
+                    "description": "Записує рішення",
+                    "destinationId": "23",
+                    "id": "63",
+                    "sourceId": "19",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python"
+              },
+              {
+                "description": "Оцінює три групи рішень",
+                "documentation": {},
+                "group": "Застосунок і домен",
+                "id": "20",
+                "name": "Готовність",
+                "properties": {
+                  "structurizr.dsl.identifier": "ready"
+                },
+                "relationships": [
+                  {
+                    "description": "Читає рішення й записує оцінку",
+                    "destinationId": "23",
+                    "id": "64",
+                    "sourceId": "20",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python"
+              },
+              {
+                "description": "Веде спроби та зауваження",
+                "documentation": {},
+                "group": "Застосунок і домен",
+                "id": "21",
+                "name": "Історія подань",
+                "properties": {
+                  "structurizr.dsl.identifier": "history"
+                },
+                "relationships": [
+                  {
+                    "description": "Веде історію",
+                    "destinationId": "23",
+                    "id": "65",
+                    "sourceId": "21",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Читає версію",
+                    "destinationId": "24",
+                    "id": "66",
+                    "sourceId": "21",
+                    "tags": "Relationship"
+                  },
+                  {
+                    "description": "Імпортує лист або передає файл",
+                    "destinationId": "25",
+                    "id": "67",
+                    "sourceId": "21",
+                    "tags": "Relationship"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python"
+              },
+              {
+                "description": "Уніфікує відповіді",
+                "documentation": {},
+                "group": "Інфраструктура",
+                "id": "22",
+                "name": "Адаптер реєстрів",
+                "properties": {
+                  "structurizr.dsl.identifier": "sci"
+                },
+                "relationships": [
+                  {
+                    "description": "Читає профіль",
+                    "destinationId": "6",
+                    "id": "70",
+                    "sourceId": "22",
+                    "tags": "Relationship",
+                    "technology": "GET/HTTPS"
+                  },
+                  {
+                    "description": "Читає метадані",
+                    "destinationId": "7",
+                    "id": "71",
+                    "sourceId": "22",
+                    "tags": "Relationship",
+                    "technology": "GET/HTTPS"
+                  },
+                  {
+                    "description": "Шукає журнал",
+                    "destinationId": "8",
+                    "id": "72",
+                    "sourceId": "22",
+                    "tags": "Relationship",
+                    "technology": "GET/HTTPS"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "HTTPX"
+              },
+              {
+                "description": "Виконують запити й транзакції",
+                "documentation": {},
+                "group": "Інфраструктура",
+                "id": "23",
+                "name": "Репозиторії БД",
+                "properties": {
+                  "structurizr.dsl.identifier": "repo"
+                },
+                "relationships": [
+                  {
+                    "description": "Виконує запити",
+                    "destinationId": "13",
+                    "id": "68",
+                    "sourceId": "23",
+                    "tags": "Relationship",
+                    "technology": "SQL/TCP"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "SQLAlchemy"
+              },
+              {
+                "description": "Звіряє вміст версій",
+                "documentation": {},
+                "group": "Інфраструктура",
+                "id": "24",
+                "name": "Доступ до файлів",
+                "properties": {
+                  "structurizr.dsl.identifier": "store"
+                },
+                "relationships": [
+                  {
+                    "description": "Зберігає версії",
+                    "destinationId": "14",
+                    "id": "69",
+                    "sourceId": "24",
+                    "tags": "Relationship",
+                    "technology": "NFSv4/TCP"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "Python, hashlib"
+              },
+              {
+                "description": "Обробляє листи та передавання",
+                "documentation": {},
+                "group": "Інфраструктура",
+                "id": "25",
+                "name": "Адаптер обміну",
+                "properties": {
+                  "structurizr.dsl.identifier": "exchange"
+                },
+                "relationships": [
+                  {
+                    "description": "Отримує лист",
+                    "destinationId": "9",
+                    "id": "73",
+                    "sourceId": "25",
+                    "tags": "Relationship",
+                    "technology": "GET/HTTPS"
+                  },
+                  {
+                    "description": "Передає файл",
+                    "destinationId": "10",
+                    "id": "74",
+                    "sourceId": "25",
+                    "tags": "Relationship",
+                    "technology": "POST/HTTPS"
+                  }
+                ],
+                "tags": "Element,Component",
+                "technology": "HTTPX"
+              }
+            ],
+            "description": "Керує підготовкою та обліком подань",
+            "documentation": {},
+            "id": "15",
+            "name": "API PubGuide",
+            "properties": {
+              "structurizr.dsl.identifier": "api"
+            },
+            "relationships": [
+              {
+                "description": "Повертає результат",
+                "destinationId": "12",
+                "id": "43",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "JSON/HTTPS"
+              },
+              {
+                "description": "Читає та записує дані",
+                "destinationId": "13",
+                "id": "44",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "SQL/TCP"
+              },
+              {
+                "description": "Читає й пише файли",
+                "destinationId": "14",
+                "id": "45",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "NFSv4/TCP"
+              },
+              {
+                "description": "Читає профіль",
+                "destinationId": "6",
+                "id": "46",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "GET/HTTPS"
+              },
+              {
+                "description": "Читає метадані",
+                "destinationId": "7",
+                "id": "47",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "GET/HTTPS"
+              },
+              {
+                "description": "Шукає журнал",
+                "destinationId": "8",
+                "id": "48",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "GET/HTTPS"
+              },
+              {
+                "description": "Читає вибрані листи",
+                "destinationId": "9",
+                "id": "49",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "GET/HTTPS"
+              },
+              {
+                "description": "Передає матеріал",
+                "destinationId": "10",
+                "id": "50",
+                "sourceId": "15",
+                "tags": "Relationship",
+                "technology": "POST/HTTPS"
+              }
+            ],
+            "tags": "Element,Container",
+            "technology": "Python, FastAPI"
+          }
+        ],
+        "description": "Супроводжує рукопис від підготовки до публікації",
+        "documentation": {},
+        "id": "11",
+        "name": "PubGuide",
+        "properties": {
+          "structurizr.dsl.identifier": "sys"
+        },
+        "relationships": [
+          {
+            "description": "Читає дані дослідника",
+            "destinationId": "6",
+            "id": "31",
+            "sourceId": "11",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Запитує відомості про видання",
+            "destinationId": "7",
+            "id": "32",
+            "sourceId": "11",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Шукає журнал у каталозі",
+            "destinationId": "8",
+            "id": "33",
+            "sourceId": "11",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Отримує вибране листування",
+            "destinationId": "9",
+            "id": "34",
+            "sourceId": "11",
+            "tags": "Relationship"
+          },
+          {
+            "description": "Передає дозволену версію",
+            "destinationId": "10",
+            "id": "35",
+            "sourceId": "11",
+            "tags": "Relationship"
+          }
+        ],
+        "tags": "Element,Software System"
+      }
+    ]
+  },
+  "name": "PubGuide",
+  "properties": {
+    "structurizr.dsl": "d29ya3NwYWNlICJQdWJHdWlkZSIgItCf0LXRgNC10LLRltGA0LrQsCDRgtCwINGB0YPQv9GA0L7QstGW0LQg0L/Rg9Cx0LvRltC60LDRhtGW0Zcg0L3QsNGD0LrQvtCy0LjRhSDRgNC10LfRg9C70YzRgtCw0YLRltCyIiB7CiAgIWltcGxpZWRSZWxhdGlvbnNoaXBzIGZhbHNlCiAgbW9kZWwgewogICAgYXV0aG9yID0gcGVyc29uICLQkNCy0YLQvtGAIiAi0JrQvtC+0YDQtNC40L3Rg9GUINC/0ZbQtNCz0L7RgtC+0LLQutGDINC5INC/0L7QtNCw0L3QvdGPIgogICAgY28gPSBwZXJzb24gItCh0L/RltCy0LDQstGC0L7RgCIgItCf0YDQsNGG0Y7RlCDQtyDQstC10YDRgdGW0Y/QvNC4INGC0LAg0LfQsNGD0LLQsNC20LXQvdC90Y/QvNC4IgogICAgbGVhZCA9IHBlcnNvbiAi0J3QsNGD0LrQvtCy0LjQuSDQutC10YDRltCy0L3QuNC6IiAi0J/QvtCz0L7QtNC20YPRlCDQvNCw0YLQtdGA0ZbQsNC70Lgg0LfQsCDRg9GH0LDRgdGC0ZYg0LIg0YDQvtCx0L7RgtGWIgogICAgbGliID0gcGVyc29uICLQkdGW0LHQu9GW0L7RgtC10LrQsNGALdC60L7QvdGB0YPQu9GM0YLQsNC90YIiICLQn9C10YDQtdCy0ZbRgNGP0ZQg0LLRltC00L7QvNC+0YHRgtGWINC/0YDQviDQstC40LTQsNC90L3RjyIKICAgIGZpbiA9IHBlcnNvbiAi0JLRltC00L/QvtCy0ZbQtNCw0LvRjNC90LjQuSDQt9CwINGE0ZbQvdCw0L3RgdGD0LLQsNC90L3RjyIgItCg0L7Qt9Cz0LvRj9C00LDRlCDQsdGO0LTQttC10YIg0L/Rg9Cx0LvRltC60LDRhtGW0ZciCiAgICBvcmNpZCA9IHNvZnR3YXJlU3lzdGVtICJPUkNJRCIgItCd0LDQtNCw0ZQg0L/RgNC+0YTRltC70Ywg0LTQvtGB0LvRltC00L3QuNC60LAiICJFeHRlcm5hbCIKICAgIGNyb3NzID0gc29mdHdhcmVTeXN0ZW0gIkNyb3NzcmVmIiAi0J3QsNC00LDRlCDQvNC10YLQsNC00LDQvdGWINCy0LjQtNCw0L3QvdGPIiAiRXh0ZXJuYWwiCiAgICBkb2FqID0gc29mdHdhcmVTeXN0ZW0gIkRPQUoiICLQktC10LTQtSDQutCw0YLQsNC70L7QsyDQstGW0LTQutGA0LjRgtC40YUg0LbRg9GA0L3QsNC70ZbQsiIgIkV4dGVybmFsIgogICAgbWFpbCA9IHNvZnR3YXJlU3lzdGVtICLQn9C+0YjRgtC+0LLQuNC5INGB0LXRgNCy0ZbRgSIgItCd0LDQtNCw0ZQg0LLQuNCx0YDQsNC90ZYg0LvQuNGB0YLQuCIgIkV4dGVybmFsIgogICAgdW5pID0gc29mdHdhcmVTeXN0ZW0gItCj0L3RltCy0LXRgNGB0LjRgtC10YLRgdGM0LrQuNC5INGA0LXQv9C+0LfQuNGC0L7RgNGW0LkiICLQn9GA0LjQudC80LDRlCDQvNCw0YLQtdGA0ZbQsNC70LgiICJFeHRlcm5hbCIKCiAgICBzeXMgPSBzb2Z0d2FyZVN5c3RlbSAiUHViR3VpZGUiICLQodGD0L/RgNC+0LLQvtC00LbRg9GUINGA0YPQutC+0L/QuNGBINCy0ZbQtCDQv9GW0LTQs9C+0YLQvtCy0LrQuCDQtNC+INC/0YPQsdC70ZbQutCw0YbRltGXIiB7CiAgICAgIHdlYiA9IGNvbnRhaW5lciAi0JLQtdCx0ZbQvdGC0LXRgNGE0LXQudGBIiAi0KTQvtGA0LzQuCDQv+KAmdGP0YLQuCDRgNC+0LvQtdC5IiAiSFRNTCwgQ1NTLCBKUyIgIkJyb3dzZXIiCiAgICAgIGRiID0gY29udGFpbmVyICJwdWJndWlkZV9sYWI0IiAi0JfQsNC/0LjRgdC4INC5INC/0L7Qs9C+0LTQttC10L3QvdGPIiAiTWFyaWFEQiwgSW5ub0RCIiAiRGF0YWJhc2UiCiAgICAgIGZpbGVzID0gY29udGFpbmVyICLQpNCw0LnQu9C+0LLQtSDRgdGF0L7QstC40YnQtSIgItCS0LXRgNGB0ZbRlyDRgtCwINCy0LrQu9Cw0LTQtdC90L3RjyIgIk5GU3Y0IiAiU3RvcmFnZSIKICAgICAgYXBpID0gY29udGFpbmVyICJBUEkgUHViR3VpZGUiICLQmtC10YDRg9GUINC/0ZbQtNCz0L7RgtC+0LLQutC+0Y4g0YLQsCDQvtCx0LvRltC60L7QvCDQv9C+0LTQsNC90YwiICJQeXRob24sIEZhc3RBUEkiIHsKICAgICAgICBncm91cCAi0J/RgNC10LTRgdGC0LDQstC70LXQvdC90Y8iIHsKICAgICAgICAgIGdhdGUgPSBjb21wb25lbnQgItCU0L7RgdGC0YPQvyDRliDQvNCw0YDRiNGA0YPRgtC4IiAi0J/QtdGA0LXQstGW0YDRj9GUINC/0YDQsNCy0LAiICJGYXN0QVBJIgogICAgICAgIH0KICAgICAgICBncm91cCAi0JfQsNGB0YLQvtGB0YPQvdC+0Log0ZYg0LTQvtC80LXQvSIgewogICAgICAgICAgd29yayA9IGNvbXBvbmVudCAi0KDRg9C60L7Qv9C40YHQuCIgItCS0LXQtNC1INCy0LXRgNGB0ZbRlyDRgtCwINCx0Y7QtNC20LXRgtC4IiAiUHl0aG9uIgogICAgICAgICAgam91cm5hbHMgPSBjb21wb25lbnQgItCS0LjQtNCw0L3QvdGPIiAi0JfRltGB0YLQsNCy0LvRj9GUINC60LDRgNGC0LrQuCDQuSDRhNGW0LrRgdGD0ZQg0L/QtdGA0LXQstGW0YDQutC4IiAiUHl0aG9uIgogICAgICAgICAgYWdyZWUgPSBjb21wb25lbnQgItCf0L7Qs9C+0LTQttC10L3QvdGPIiAi0KTRltC60YHRg9GUINGA0ZbRiNC10L3QvdGPINGD0YfQsNGB0L3QuNC60ZbQsiIgIlB5dGhvbiIKICAgICAgICAgIHJlYWR5ID0gY29tcG9uZW50ICLQk9C+0YLQvtCy0L3RltGB0YLRjCIgItCe0YbRltC90Y7RlCDRgtGA0Lgg0LPRgNGD0L/QuCDRgNGW0YjQtdC90YwiICJQeXRob24iCiAgICAgICAgICBoaXN0b3J5ID0gY29tcG9uZW50ICLQhtGB0YLQvtGA0ZbRjyDQv9C+0LTQsNC90YwiICLQktC10LTQtSDRgdC/0YDQvtCx0Lgg0YLQsCDQt9Cw0YPQstCw0LbQtdC90L3RjyIgIlB5dGhvbiIKICAgICAgICB9CiAgICAgICAgZ3JvdXAgItCG0L3RhNGA0LDRgdGC0YDRg9C60YLRg9GA0LAiIHsKICAgICAgICAgIHNjaSA9IGNvbXBvbmVudCAi0JDQtNCw0L/RgtC10YAg0YDQtdGU0YHRgtGA0ZbQsiIgItCj0L3RltGE0ZbQutGD0ZQg0LLRltC00L/QvtCy0ZbQtNGWIiAiSFRUUFgiCiAgICAgICAgICByZXBvID0gY29tcG9uZW50ICLQoNC10L/QvtC30LjRgtC+0YDRltGXINCR0JQiICLQktC40LrQvtC90YPRjtGC0Ywg0LfQsNC/0LjRgtC4INC5INGC0YDQsNC90LfQsNC60YbRltGXIiAiU1FMQWxjaGVteSIKICAgICAgICAgIHN0b3JlID0gY29tcG9uZW50ICLQlNC+0YHRgtGD0L8g0LTQviDRhNCw0LnQu9GW0LIiICLQl9Cy0ZbRgNGP0ZQg0LLQvNGW0YHRgiDQstC10YDRgdGW0LkiICJQeXRob24sIGhhc2hsaWIiCiAgICAgICAgICBleGNoYW5nZSA9IGNvbXBvbmVudCAi0JDQtNCw0L/RgtC10YAg0L7QsdC80ZbQvdGDIiAi0J7QsdGA0L7QsdC70Y/RlCDQu9C40YHRgtC4INGC0LAg0L/QtdGA0LXQtNCw0LLQsNC90L3RjyIgIkhUVFBYIgogICAgICAgIH0KICAgICAgfQogICAgfQoKICAgIGF1dGhvciAtPiBzeXMgItCT0L7RgtGD0ZQg0YDRg9C60L7Qv9C40YEg0ZYg0L/QtdGA0LXQstGW0YDRj9GUINCz0L7RgtC+0LLQvdGW0YHRgtGMIgogICAgY28gLT4gc3lzICLQlNC+0LTQsNGUINCy0LXRgNGB0ZbRlyDRgtCwINC/0L7Qs9C+0LTQttGD0ZQg0ZfRhSIKICAgIGxlYWQgLT4gc3lzICLQn9C+0LPQvtC00LbRg9GUINCy0LjQtNCw0L3QvdGPINC5INGA0YPQutC+0L/QuNGBIgogICAgbGliIC0+IHN5cyAi0KDQtdGU0YHRgtGA0YPRlCDRgNC10LfRg9C70YzRgtCw0YIg0L/QtdGA0LXQstGW0YDQutC4IgogICAgZmluIC0+IHN5cyAi0J/QvtCz0L7QtNC20YPRlCDQstC10YDRgdGW0Y4g0LHRjtC00LbQtdGC0YMiCiAgICBzeXMgLT4gb3JjaWQgItCn0LjRgtCw0ZQg0LTQsNC90ZYg0LTQvtGB0LvRltC00L3QuNC60LAiCiAgICBzeXMgLT4gY3Jvc3MgItCX0LDQv9C40YLRg9GUINCy0ZbQtNC+0LzQvtGB0YLRliDQv9GA0L4g0LLQuNC00LDQvdC90Y8iCiAgICBzeXMgLT4gZG9haiAi0KjRg9C60LDRlCDQttGD0YDQvdCw0Lsg0YMg0LrQsNGC0LDQu9C+0LfRliIKICAgIHN5cyAtPiBtYWlsICLQntGC0YDQuNC80YPRlCDQstC40LHRgNCw0L3QtSDQu9C40YHRgtGD0LLQsNC90L3RjyIKICAgIHN5cyAtPiB1bmkgItCf0LXRgNC10LTQsNGUINC00L7Qt9Cy0L7Qu9C10L3RgyDQstC10YDRgdGW0Y4iCgogICAgYXV0aG9yIC0+IHdlYiAi0J7RhtGW0L3RjtGUINCz0L7RgtC+0LLQvdGW0YHRgtGMIiAiSFRUUFMiCiAgICBjbyAtPiB3ZWIgItCU0L7QtNCw0ZQg0LLQtdGA0YHRltGOIiAiSFRUUFMiCiAgICBsZWFkIC0+IHdlYiAi0J/QvtCz0L7QtNC20YPRlCDQvNCw0YLQtdGA0ZbQsNC70LgiICJIVFRQUyIKICAgIGxpYiAtPiB3ZWIgItCk0ZbQutGB0YPRlCDQv9C10YDQtdCy0ZbRgNC60YMiICJIVFRQUyIKICAgIGZpbiAtPiB3ZWIgItCf0L7Qs9C+0LTQttGD0ZQg0LHRjtC00LbQtdGCIiAiSFRUUFMiCiAgICB3ZWIgLT4gYXV0aG9yICLQn9C+0LrQsNC30YPRlCDQvtGG0ZbQvdC60YMiICJVSSIKICAgIHdlYiAtPiBhcGkgItCf0LXRgNC10LTQsNGUINC00LDQvdGWINC5INGE0LDQudC70LgiICJIVFRQUyIKICAgIGFwaSAtPiB3ZWIgItCf0L7QstC10YDRgtCw0ZQg0YDQtdC30YPQu9GM0YLQsNGCIiAiSlNPTi9IVFRQUyIKICAgIGFwaSAtPiBkYiAi0KfQuNGC0LDRlCDRgtCwINC30LDQv9C40YHRg9GUINC00LDQvdGWIiAiU1FML1RDUCIKICAgIGFwaSAtPiBmaWxlcyAi0KfQuNGC0LDRlCDQuSDQv9C40YjQtSDRhNCw0LnQu9C4IiAiTkZTdjQvVENQIgogICAgYXBpIC0+IG9yY2lkICLQp9C40YLQsNGUINC/0YDQvtGE0ZbQu9GMIiAiR0VUL0hUVFBTIgogICAgYXBpIC0+IGNyb3NzICLQp9C40YLQsNGUINC80LXRgtCw0LTQsNC90ZYiICJHRVQvSFRUUFMiCiAgICBhcGkgLT4gZG9haiAi0KjRg9C60LDRlCDQttGD0YDQvdCw0LsiICJHRVQvSFRUUFMiCiAgICBhcGkgLT4gbWFpbCAi0KfQuNGC0LDRlCDQstC40LHRgNCw0L3RliDQu9C40YHRgtC4IiAiR0VUL0hUVFBTIgogICAgYXBpIC0+IHVuaSAi0J/QtdGA0LXQtNCw0ZQg0LzQsNGC0LXRgNGW0LDQuyIgIlBPU1QvSFRUUFMiCgogICAgd2ViIC0+IGdhdGUgItCd0LDQtNGB0LjQu9Cw0ZQg0LfQsNC/0LjRgiIgIkhUVFBTIgogICAgZ2F0ZSAtPiB3b3JrICLQn9C10YDQtdC00LDRlCDQstC10YDRgdGW0Y4iCiAgICBnYXRlIC0+IGpvdXJuYWxzICLQn9C10YDQtdC00LDRlCDQt9Cw0L/QuNGCINC/0YDQviDQstC40LTQsNC90L3RjyIKICAgIGdhdGUgLT4gYWdyZWUgItCf0LXRgNC10LTQsNGUINGA0ZbRiNC10L3QvdGPIgogICAgZ2F0ZSAtPiByZWFkeSAi0JfQsNC/0LjRgtGD0ZQg0L7RhtGW0L3QutGDIgogICAgZ2F0ZSAtPiBoaXN0b3J5ICLQn9C10YDQtdC00LDRlCDQtNCw0L3RliDRgdC/0YDQvtCx0LgiCiAgICBnYXRlIC0+IHJlcG8gItCf0LXRgNC10LLRltGA0Y/RlCDRg9GH0LDRgdGC0YwiCiAgICB3b3JrIC0+IHNjaSAi0KPRgtC+0YfQvdGO0ZQg0L/RgNC+0YTRltC70YwiCiAgICB3b3JrIC0+IHJlcG8gItCX0LDQv9C40YHRg9GUINCy0LXRgNGB0ZbRlyIKICAgIHdvcmsgLT4gc3RvcmUgItCU0L7QtNCw0ZQg0YTQsNC50LsiCiAgICBqb3VybmFscyAtPiBzY2kgItCX0LLRltGA0Y/RlCDQtNCw0L3RliIKICAgIGpvdXJuYWxzIC0+IHJlcG8gItCe0L3QvtCy0LvRjtGUINC60LDRgNGC0LrRgyIKICAgIGFncmVlIC0+IHJlcG8gItCX0LDQv9C40YHRg9GUINGA0ZbRiNC10L3QvdGPIgogICAgcmVhZHkgLT4gcmVwbyAi0KfQuNGC0LDRlCDRgNGW0YjQtdC90L3RjyDQuSDQt9Cw0L/QuNGB0YPRlCDQvtGG0ZbQvdC60YMiCiAgICBoaXN0b3J5IC0+IHJlcG8gItCS0LXQtNC1INGW0YHRgtC+0YDRltGOIgogICAgaGlzdG9yeSAtPiBzdG9yZSAi0KfQuNGC0LDRlCDQstC10YDRgdGW0Y4iCiAgICBoaXN0b3J5IC0+IGV4Y2hhbmdlICLQhtC80L/QvtGA0YLRg9GUINC70LjRgdGCINCw0LHQviDQv9C10YDQtdC00LDRlCDRhNCw0LnQuyIKICAgIHJlcG8gLT4gZGIgItCS0LjQutC+0L3Rg9GUINC30LDQv9C40YLQuCIgIlNRTC9UQ1AiCiAgICBzdG9yZSAtPiBmaWxlcyAi0JfQsdC10YDRltCz0LDRlCDQstC10YDRgdGW0ZciICJORlN2NC9UQ1AiCiAgICBzY2kgLT4gb3JjaWQgItCn0LjRgtCw0ZQg0L/RgNC+0YTRltC70YwiICJHRVQvSFRUUFMiCiAgICBzY2kgLT4gY3Jvc3MgItCn0LjRgtCw0ZQg0LzQtdGC0LDQtNCw0L3RliIgIkdFVC9IVFRQUyIKICAgIHNjaSAtPiBkb2FqICLQqNGD0LrQsNGUINC20YPRgNC90LDQuyIgIkdFVC9IVFRQUyIKICAgIGV4Y2hhbmdlIC0+IG1haWwgItCe0YLRgNC40LzRg9GUINC70LjRgdGCIiAiR0VUL0hUVFBTIgogICAgZXhjaGFuZ2UgLT4gdW5pICLQn9C10YDQtdC00LDRlCDRhNCw0LnQuyIgIlBPU1QvSFRUUFMiCgogICAgcHJvZCA9IGRlcGxveW1lbnRFbnZpcm9ubWVudCAiUHJvZHVjdGlvbiIgewogICAgICBkZXBsb3ltZW50Tm9kZSAi0J/RgNC40YHRgtGA0ZbQuSDQutC+0YDQuNGB0YLRg9Cy0LDRh9CwIiAi0KDQvtCx0L7Rh9C1INC80ZbRgdGG0LUiICLQn9CaINCw0LHQviDRgdC80LDRgNGC0YTQvtC9IiB7CiAgICAgICAgZGVwbG95bWVudE5vZGUgItCR0YDQsNGD0LfQtdGAIiAi0JLQuNC60L7QvdGD0ZQg0YTQvtGA0LzQuCIgIkNocm9tZSwgRmlyZWZveCwgU2FmYXJpIiB7CiAgICAgICAgICBjb250YWluZXJJbnN0YW5jZSB3ZWIKICAgICAgICB9CiAgICAgIH0KICAgICAgZGVwbG95bWVudE5vZGUgItCc0LXRgNC10LbQsCDRg9C90ZbQstC10YDRgdC40YLQtdGC0YMiICLQodC10YDQstC10YDQvdCwINGH0LDRgdGC0LjQvdCwIiAiVENQL0lQIiB7CiAgICAgICAgZGVwbG95bWVudE5vZGUgItCh0LXRgNCy0LXRgCDQt9Cw0YHRgtC+0YHRg9C90LrRgyIgItCe0LHRgNC+0LHQu9GP0ZQg0LfQsNC/0LjRgtC4IiAiTGludXgsIFV2aWNvcm4iIHsKICAgICAgICAgIGNvbnRhaW5lckluc3RhbmNlIGFwaQogICAgICAgIH0KICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0KHQtdGA0LLQtdGAINC00LDQvdC40YUiICLQl9Cx0LXRgNGW0LPQsNGUINC00LDQvdGWIiAiTGludXgiIHsKICAgICAgICAgIGRlcGxveW1lbnROb2RlICLQodCa0JHQlCIgItCS0LjQutC+0L3Rg9GUINGC0YDQsNC90LfQsNC60YbRltGXIiAiTWFyaWFEQiwgSW5ub0RCIiB7CiAgICAgICAgICAgIGNvbnRhaW5lckluc3RhbmNlIGRiCiAgICAgICAgICB9CiAgICAgICAgICBkZXBsb3ltZW50Tm9kZSAi0KTQsNC50LvQvtCy0LAg0YHQu9GD0LbQsdCwIiAi0J3QsNC00LDRlCDQutCw0YLQsNC70L7QsyIgIk5GU3Y0IiB7CiAgICAgICAgICAgIGNvbnRhaW5lckluc3RhbmNlIGZpbGVzCiAgICAgICAgICB9CiAgICAgICAgfQogICAgICB9CiAgICB9CiAgfQoKICB2aWV3cyB7CiAgICBzeXN0ZW1Db250ZXh0IHN5cyAiQ29udGV4dCIgItCh0LjRgdGC0LXQvNC90LjQuSDQutC+0L3RgtC10LrRgdGCIFB1Ykd1aWRlIiB7CiAgICAgIGluY2x1ZGUgKgogICAgfQogICAgY29udGFpbmVyIHN5cyAiQ29udGFpbmVycyIgItCa0L7QvdGC0LXQudC90LXRgNC4IFB1Ykd1aWRlIiB7CiAgICAgIGluY2x1ZGUgKgogICAgfQogICAgY29tcG9uZW50IGFwaSAiQ29tcG9uZW50cyIgItCa0L7QvNC/0L7QvdC10L3RgtC4IEFQSSBQdWJHdWlkZSIgewogICAgICBpbmNsdWRlICoKICAgIH0KICAgIGR5bmFtaWMgc3lzICJVQzA5IiAiVUMtMDkuINCS0LjQt9C90LDRh9C40YLQuCDQs9C+0YLQvtCy0L3RltGB0YLRjCDQv9C+0LTQsNC90L3RjyIgewogICAgICAxOiBhdXRob3IgLT4gd2ViICLQktC40LHQuNGA0LDRlCDQv9C+0LTQsNC90L3RjyIKICAgICAgMjogd2ViIC0+IGFwaSAi0JfQsNC/0LjRgtGD0ZQg0L7RhtGW0L3QutGDIgogICAgICAzOiBhcGkgLT4gZGIgItCn0LjRgtCw0ZQg0LLQuNC00LDQvdC90Y8g0Lkg0LLQtdGA0YHRltGXIgogICAgICA0OiBhcGkgLT4gZGIgItCe0YLRgNC40LzRg9GUINGA0ZbRiNC10L3QvdGPINC00LvRjyBVQy0xMCIKICAgICAgNTogYXBpIC0+IGRiICLQl9Cw0L/QuNGB0YPRlCDRgtGA0Lgg0L7Qt9C90LDQutC4INC5INGH0LDRgSIKICAgICAgNjogYXBpIC0+IHdlYiAi0J/QvtCy0LXRgNGC0LDRlCDQt9Cx0LXRgNC10LbQtdC90YMg0L7RhtGW0L3QutGDIgogICAgICA3OiB3ZWIgLT4gYXV0aG9yICLQn9C+0LrQsNC30YPRlCDRgNC10LfRg9C70YzRgtCw0YIiCiAgICB9CiAgICBkZXBsb3ltZW50IHN5cyBwcm9kICJQcm9kdWN0aW9uVmlldyIgItCg0L7Qt9Cz0L7RgNGC0LDQvdC90Y8gUHViR3VpZGUg0YMgUHJvZHVjdGlvbiIgewogICAgICBpbmNsdWRlICoKICAgIH0KICAgIHN0eWxlcyB7CiAgICAgIGVsZW1lbnQgIkVsZW1lbnQiIHsKICAgICAgICBjb2xvciAjZmZmZmZmCiAgICAgICAgc3Ryb2tlICM1NTU1NTUKICAgICAgICBtZXRhZGF0YSB0cnVlCiAgICAgIH0KICAgICAgZWxlbWVudCAiUGVyc29uIiB7CiAgICAgICAgc2hhcGUgUGVyc29uCiAgICAgICAgYmFja2dyb3VuZCAjMDg0MjdiCiAgICAgIH0KICAgICAgZWxlbWVudCAiU29mdHdhcmUgU3lzdGVtIiB7CiAgICAgICAgYmFja2dyb3VuZCAjMjE2N2E1CiAgICAgIH0KICAgICAgZWxlbWVudCAiRXh0ZXJuYWwiIHsKICAgICAgICBiYWNrZ3JvdW5kICM2MjZjNzcKICAgICAgfQogICAgICBlbGVtZW50ICJDb250YWluZXIiIHsKICAgICAgICBiYWNrZ3JvdW5kICMyMTY3YTUKICAgICAgfQogICAgICBlbGVtZW50ICJCcm93c2VyIiB7CiAgICAgICAgc2hhcGUgV2ViQnJvd3NlcgogICAgICB9CiAgICAgIGVsZW1lbnQgIkRhdGFiYXNlIiB7CiAgICAgICAgc2hhcGUgQ3lsaW5kZXIKICAgICAgfQogICAgICBlbGVtZW50ICJTdG9yYWdlIiB7CiAgICAgICAgc2hhcGUgRm9sZGVyCiAgICAgIH0KICAgICAgZWxlbWVudCAiQ29tcG9uZW50IiB7CiAgICAgICAgYmFja2dyb3VuZCAjYzJkZWY1CiAgICAgICAgY29sb3IgIzAwMDAwMAogICAgICB9CiAgICAgIGVsZW1lbnQgIkRlcGxveW1lbnQgTm9kZSIgewogICAgICAgIGNvbG9yICMwMDAwMDAKICAgICAgfQogICAgICByZWxhdGlvbnNoaXAgIlJlbGF0aW9uc2hpcCIgewogICAgICAgIHN0eWxlIHNvbGlkCiAgICAgIH0KICAgIH0KICB9Cn0="
+  },
+  "views": {
+    "componentViews": [
+      {
+        "containerId": "15",
+        "description": "Компоненти API PubGuide",
+        "elements": [
+          {
+            "id": "6",
+            "x": 1685,
+            "y": 177
+          },
+          {
+            "id": "7",
+            "x": 2911,
+            "y": 177
+          },
+          {
+            "id": "8",
+            "x": 4199,
+            "y": 177
+          },
+          {
+            "id": "9",
+            "x": 2543,
+            "y": 3733
+          },
+          {
+            "id": "10",
+            "x": 4148,
+            "y": 3733
+          },
+          {
+            "id": "12",
+            "x": 224,
+            "y": 1805
+          },
+          {
+            "id": "13",
+            "x": 4254,
+            "y": 1719
+          },
+          {
+            "id": "14",
+            "x": 4254,
+            "y": 2278
+          },
+          {
+            "id": "16",
+            "x": 1146,
+            "y": 1805
+          },
+          {
+            "id": "17",
+            "x": 2170,
+            "y": 906
+          },
+          {
+            "id": "18",
+            "x": 2170,
+            "y": 1371
+          },
+          {
+            "id": "19",
+            "x": 2170,
+            "y": 1836
+          },
+          {
+            "id": "20",
+            "x": 2170,
+            "y": 2301
+          },
+          {
+            "id": "21",
+            "x": 2170,
+            "y": 2766
+          },
+          {
+            "id": "22",
+            "x": 3381,
+            "y": 906
+          },
+          {
+            "id": "23",
+            "x": 3381,
+            "y": 1719
+          },
+          {
+            "id": "24",
+            "x": 3381,
+            "y": 2278
+          },
+          {
+            "id": "25",
+            "x": 3381,
+            "y": 2789
+          }
+        ],
+        "externalContainerBoundariesVisible": false,
+        "key": "Components",
+        "name": "Component View: PubGuide - API PubGuide",
+        "order": 3,
+        "relationships": [
+          {
+            "id": "51"
+          },
+          {
+            "id": "52",
+            "vertices": [
+              {
+                "x": 1833,
+                "y": 1056
+              }
+            ]
+          },
+          {
+            "id": "53",
+            "vertices": [
+              {
+                "x": 1833,
+                "y": 1521
+              }
+            ]
+          },
+          {
+            "id": "54",
+            "vertices": [
+              {
+                "x": 1833,
+                "y": 1986
+              }
+            ]
+          },
+          {
+            "id": "55",
+            "vertices": [
+              {
+                "x": 1833,
+                "y": 2451
+              }
+            ]
+          },
+          {
+            "id": "56",
+            "vertices": [
+              {
+                "x": 1833,
+                "y": 2916
+              }
+            ]
+          },
+          {
+            "id": "57",
+            "vertices": [
+              {
+                "x": 1445,
+                "y": 844
+              },
+              {
+                "x": 1979,
+                "y": 844
+              },
+              {
+                "x": 2002,
+                "y": 1298
+              },
+              {
+                "x": 2903,
+                "y": 1298
+              },
+              {
+                "x": 3165,
+                "y": 1696
+              }
+            ]
+          },
+          {
+            "id": "58"
+          },
+          {
+            "id": "59",
+            "vertices": [
+              {
+                "x": 2857,
+                "y": 1493
+              },
+              {
+                "x": 2863,
+                "y": 1668
+              }
+            ]
+          },
+          {
+            "id": "60",
+            "vertices": [
+              {
+                "x": 2777,
+                "y": 1257
+              },
+              {
+                "x": 2783,
+                "y": 2285
+              },
+              {
+                "x": 3098,
+                "y": 2285
+              }
+            ]
+          },
+          {
+            "id": "61",
+            "vertices": [
+              {
+                "x": 3070,
+                "y": 1283
+              }
+            ]
+          },
+          {
+            "id": "62",
+            "vertices": [
+              {
+                "x": 3101,
+                "y": 1656
+              }
+            ]
+          },
+          {
+            "id": "63"
+          },
+          {
+            "id": "64",
+            "vertices": [
+              {
+                "x": 3055,
+                "y": 2072
+              }
+            ]
+          },
+          {
+            "id": "65",
+            "vertices": [
+              {
+                "x": 2869,
+                "y": 2555
+              },
+              {
+                "x": 2892,
+                "y": 2273
+              },
+              {
+                "x": 3231,
+                "y": 2041
+              }
+            ]
+          },
+          {
+            "id": "66",
+            "vertices": [
+              {
+                "x": 3144,
+                "y": 2658
+              }
+            ]
+          },
+          {
+            "id": "67"
+          },
+          {
+            "id": "68"
+          },
+          {
+            "id": "69"
+          },
+          {
+            "id": "70",
+            "vertices": [
+              {
+                "x": 2530,
+                "y": 614
+              }
+            ]
+          },
+          {
+            "id": "71",
+            "vertices": [
+              {
+                "x": 3245,
+                "y": 669
+              }
+            ]
+          },
+          {
+            "id": "72",
+            "vertices": [
+              {
+                "x": 4178,
+                "y": 652
+              }
+            ]
+          },
+          {
+            "id": "73",
+            "vertices": [
+              {
+                "x": 3176,
+                "y": 3459
+              }
+            ]
+          },
+          {
+            "id": "74",
+            "vertices": [
+              {
+                "x": 3965,
+                "y": 3459
+              }
+            ]
+          }
+        ],
+        "dimensions": {
+          "width": 4934,
+          "height": 4466
+        }
+      }
+    ],
+    "configuration": {
+      "branding": {},
+      "styles": {
+        "elements": [
+          {
+            "shape": "WebBrowser",
+            "tag": "Browser"
+          },
+          {
+            "background": "#c2def5",
+            "color": "#000000",
+            "tag": "Component"
+          },
+          {
+            "background": "#2167a5",
+            "tag": "Container"
+          },
+          {
+            "shape": "Cylinder",
+            "tag": "Database"
+          },
+          {
+            "color": "#000000",
+            "tag": "Deployment Node"
+          },
+          {
+            "color": "#ffffff",
+            "metadata": true,
+            "stroke": "#555555",
+            "tag": "Element"
+          },
+          {
+            "background": "#626c77",
+            "tag": "External"
+          },
+          {
+            "background": "#08427b",
+            "shape": "Person",
+            "tag": "Person"
+          },
+          {
+            "background": "#2167a5",
+            "tag": "Software System"
+          },
+          {
+            "shape": "Folder",
+            "tag": "Storage"
+          }
+        ],
+        "relationships": [
+          {
+            "style": "Solid",
+            "tag": "Relationship"
+          }
+        ]
+      },
+      "terminology": {}
+    },
+    "containerViews": [
+      {
+        "description": "Контейнери PubGuide",
+        "elements": [
+          {
+            "id": "1",
+            "x": 231,
+            "y": 654
+          },
+          {
+            "id": "2",
+            "x": 231,
+            "y": 1134
+          },
+          {
+            "id": "3",
+            "x": 231,
+            "y": 1613
+          },
+          {
+            "id": "4",
+            "x": 231,
+            "y": 2092
+          },
+          {
+            "id": "5",
+            "x": 231,
+            "y": 2571
+          },
+          {
+            "id": "6",
+            "x": 238,
+            "y": 170
+          },
+          {
+            "id": "7",
+            "x": 937,
+            "y": 170
+          },
+          {
+            "id": "8",
+            "x": 1636,
+            "y": 170
+          },
+          {
+            "id": "9",
+            "x": 2335,
+            "y": 170
+          },
+          {
+            "id": "10",
+            "x": 3034,
+            "y": 170
+          },
+          {
+            "id": "12",
+            "x": 1293,
+            "y": 1706
+          },
+          {
+            "id": "13",
+            "x": 2999,
+            "y": 2128
+          },
+          {
+            "id": "14",
+            "x": 2987,
+            "y": 2585
+          },
+          {
+            "id": "15",
+            "x": 2283,
+            "y": 1706
+          }
+        ],
+        "externalSoftwareSystemBoundariesVisible": false,
+        "key": "Containers",
+        "name": "Container View: PubGuide",
+        "order": 2,
+        "relationships": [
+          {
+            "id": "36",
+            "vertices": [
+              {
+                "x": 969,
+                "y": 960
+              }
+            ]
+          },
+          {
+            "id": "37",
+            "vertices": [
+              {
+                "x": 969,
+                "y": 1439
+              }
+            ]
+          },
+          {
+            "id": "38",
+            "vertices": [
+              {
+                "x": 969,
+                "y": 1918
+              }
+            ]
+          },
+          {
+            "id": "39",
+            "vertices": [
+              {
+                "x": 969,
+                "y": 2397
+              }
+            ]
+          },
+          {
+            "id": "40",
+            "vertices": [
+              {
+                "x": 969,
+                "y": 2876
+              }
+            ]
+          },
+          {
+            "id": "41",
+            "vertices": [
+              {
+                "x": 1392,
+                "y": 1172
+              },
+              {
+                "x": 1122,
+                "y": 1021
+              }
+            ]
+          },
+          {
+            "id": "42",
+            "vertices": [
+              {
+                "x": 1999,
+                "y": 1641
+              }
+            ]
+          },
+          {
+            "id": "43",
+            "vertices": [
+              {
+                "x": 1999,
+                "y": 2093
+              }
+            ]
+          },
+          {
+            "id": "44",
+            "vertices": [
+              {
+                "x": 2708,
+                "y": 2219
+              }
+            ]
+          },
+          {
+            "id": "45",
+            "vertices": [
+              {
+                "x": 2607,
+                "y": 2563
+              }
+            ]
+          },
+          {
+            "id": "46",
+            "vertices": [
+              {
+                "x": 1108,
+                "y": 750
+              }
+            ]
+          },
+          {
+            "id": "47",
+            "vertices": [
+              {
+                "x": 1656,
+                "y": 895
+              }
+            ]
+          },
+          {
+            "id": "48",
+            "vertices": [
+              {
+                "x": 2184,
+                "y": 1046
+              }
+            ]
+          },
+          {
+            "id": "49",
+            "vertices": [
+              {
+                "x": 2753,
+                "y": 851
+              }
+            ]
+          },
+          {
+            "id": "50",
+            "vertices": [
+              {
+                "x": 3316,
+                "y": 1021
+              }
+            ]
+          }
+        ],
+        "softwareSystemId": "11",
+        "dimensions": {
+          "width": 3727,
+          "height": 3352
+        }
+      }
+    ],
+    "deploymentViews": [
+      {
+        "description": "Розгортання PubGuide у Production",
+        "elements": [
+          {
+            "id": "75",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "76",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "77",
+            "x": 1016,
+            "y": 1882
+          },
+          {
+            "id": "78",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "79",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "80",
+            "x": 354,
+            "y": 1005
+          },
+          {
+            "id": "83",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "84",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "85",
+            "x": 1592,
+            "y": 302
+          },
+          {
+            "id": "87",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "88",
+            "x": 1592,
+            "y": 906
+          }
+        ],
+        "environment": "Production",
+        "key": "ProductionView",
+        "name": "Deployment View: PubGuide - Production",
+        "order": 5,
+        "relationships": [
+          {
+            "id": "81",
+            "vertices": [
+              {
+                "x": 1147,
+                "y": 1555
+              }
+            ]
+          },
+          {
+            "id": "82",
+            "vertices": [
+              {
+                "x": 895,
+                "y": 1643
+              }
+            ]
+          },
+          {
+            "id": "86",
+            "vertices": [
+              {
+                "x": 938,
+                "y": 452
+              }
+            ]
+          },
+          {
+            "id": "89"
+          }
+        ],
+        "softwareSystemId": "11",
+        "dimensions": {
+          "width": 2466,
+          "height": 2752
+        }
+      }
+    ],
+    "dynamicViews": [
+      {
+        "description": "UC-09. Визначити готовність подання",
+        "elementId": "11",
+        "elements": [
+          {
+            "id": "1",
+            "x": 169,
+            "y": 309
+          },
+          {
+            "id": "12",
+            "x": 839,
+            "y": 471
+          },
+          {
+            "id": "13",
+            "x": 2516,
+            "y": 471
+          },
+          {
+            "id": "15",
+            "x": 1651,
+            "y": 471
+          }
+        ],
+        "externalBoundariesVisible": false,
+        "key": "UC09",
+        "name": "Dynamic View: PubGuide",
+        "order": 4,
+        "relationships": [
+          {
+            "description": "Вибирає подання",
+            "id": "36",
+            "order": "1",
+            "response": false,
+            "vertices": [
+              {
+                "x": 713,
+                "y": 385
+              }
+            ]
+          },
+          {
+            "description": "Запитує оцінку",
+            "id": "42",
+            "order": "2",
+            "response": false,
+            "vertices": [
+              {
+                "x": 1465,
+                "y": 398
+              }
+            ]
+          },
+          {
+            "description": "Читає видання й версії",
+            "id": "44",
+            "order": "3",
+            "response": false,
+            "vertices": [
+              {
+                "x": 2303,
+                "y": 299
+              }
+            ]
+          },
+          {
+            "description": "Отримує рішення для UC-10",
+            "id": "44",
+            "order": "4",
+            "response": false,
+            "vertices": [
+              {
+                "x": 2303,
+                "y": 621
+              }
+            ]
+          },
+          {
+            "description": "Записує три ознаки й час",
+            "id": "44",
+            "order": "5",
+            "response": false,
+            "vertices": [
+              {
+                "x": 2303,
+                "y": 956
+              }
+            ]
+          },
+          {
+            "description": "Повертає збережену оцінку",
+            "id": "43",
+            "order": "6",
+            "response": false,
+            "vertices": [
+              {
+                "x": 1465,
+                "y": 941
+              }
+            ]
+          },
+          {
+            "description": "Показує результат",
+            "id": "41",
+            "order": "7",
+            "response": false,
+            "vertices": [
+              {
+                "x": 717,
+                "y": 945
+              }
+            ]
+          }
+        ],
+        "dimensions": {
+          "width": 3180,
+          "height": 1504
+        }
+      }
+    ],
+    "systemContextViews": [
+      {
+        "description": "Системний контекст PubGuide",
+        "elements": [
+          {
+            "id": "1",
+            "x": 187,
+            "y": 152
+          },
+          {
+            "id": "2",
+            "x": 187,
+            "y": 644
+          },
+          {
+            "id": "3",
+            "x": 187,
+            "y": 1136
+          },
+          {
+            "id": "4",
+            "x": 187,
+            "y": 1628
+          },
+          {
+            "id": "5",
+            "x": 187,
+            "y": 2120
+          },
+          {
+            "id": "6",
+            "x": 2269,
+            "y": 216
+          },
+          {
+            "id": "7",
+            "x": 2269,
+            "y": 695
+          },
+          {
+            "id": "8",
+            "x": 2269,
+            "y": 1174
+          },
+          {
+            "id": "9",
+            "x": 2269,
+            "y": 1653
+          },
+          {
+            "id": "10",
+            "x": 2269,
+            "y": 2133
+          },
+          {
+            "id": "11",
+            "x": 1223,
+            "y": 1163
+          }
+        ],
+        "enterpriseBoundaryVisible": true,
+        "key": "Context",
+        "name": "System Context View: PubGuide",
+        "order": 1,
+        "relationships": [
+          {
+            "id": "26",
+            "vertices": [
+              {
+                "x": 916,
+                "y": 459
+              }
+            ]
+          },
+          {
+            "id": "27",
+            "vertices": [
+              {
+                "x": 916,
+                "y": 951
+              }
+            ]
+          },
+          {
+            "id": "28",
+            "vertices": [
+              {
+                "x": 916,
+                "y": 1443
+              }
+            ]
+          },
+          {
+            "id": "29",
+            "vertices": [
+              {
+                "x": 916,
+                "y": 1935
+              }
+            ]
+          },
+          {
+            "id": "30",
+            "vertices": [
+              {
+                "x": 916,
+                "y": 2427
+              }
+            ]
+          },
+          {
+            "id": "31",
+            "vertices": [
+              {
+                "x": 1991,
+                "y": 366
+              }
+            ]
+          },
+          {
+            "id": "32",
+            "vertices": [
+              {
+                "x": 1991,
+                "y": 845
+              }
+            ]
+          },
+          {
+            "id": "33",
+            "vertices": [
+              {
+                "x": 1991,
+                "y": 1324
+              }
+            ]
+          },
+          {
+            "id": "34",
+            "vertices": [
+              {
+                "x": 1991,
+                "y": 1803
+              }
+            ]
+          },
+          {
+            "id": "35",
+            "vertices": [
+              {
+                "x": 1991,
+                "y": 2283
+              }
+            ]
+          }
+        ],
+        "softwareSystemId": "11",
+        "dimensions": {
+          "width": 2896,
+          "height": 2938
+        }
+      }
+    ]
+  }
+}

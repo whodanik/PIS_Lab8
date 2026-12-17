@@ -1,0 +1,11 @@
+.env
+.DS_Store
+Thumbs.db
+.structurizr/
+*.log
+workspace.json.bak
+workspace.json-*
+workspace.json.*
+workspace-*.json
+workspace.json.lock
+logs/
